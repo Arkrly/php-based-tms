@@ -1,0 +1,34 @@
+services:
+  app:
+    image: webdevops/php-apache:8.2
+    container_name: tms_app
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "8080:80"
+    environment:
+      - APP_ENV=local
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=tms_db
+      - DB_USER=tms_user
+      - DB_PASSWORD=tms_password
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    container_name: tms_db
+    restart: always
+    environment:
+      POSTGRES_DB: tms_db
+      POSTGRES_USER: tms_user
+      POSTGRES_PASSWORD: tms_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
